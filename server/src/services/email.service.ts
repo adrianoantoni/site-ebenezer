@@ -3,9 +3,13 @@ import nodemailer from 'nodemailer';
 
 // Helper to get transporter lazily
 const getTransporter = () => {
+    // Vercel Serverless blocks ports 25 and 2525 for SMTP. We must force 587 or 465.
+    let port = parseInt(process.env.SMTP_PORT || '587');
+    if (port === 2525 || port === 25) port = 587;
+
     return nodemailer.createTransport({
         host: process.env.SMTP_HOST,
-        port: parseInt(process.env.SMTP_PORT || '587'),
+        port,
         auth: {
             user: process.env.SMTP_USER,
             pass: process.env.SMTP_PASS
