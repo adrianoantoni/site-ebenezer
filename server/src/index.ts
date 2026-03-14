@@ -99,6 +99,10 @@ app.use((req, res) => {
     res.status(404).json({ message: 'Route not found', path: req.originalUrl });
 });
 
-app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
-});
+if (process.env.NODE_ENV !== 'production') {
+    app.listen(PORT, () => {
+        console.log(`Server running on http://localhost:${PORT}`);
+    });
+}
+
+export default app;
