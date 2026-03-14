@@ -8,7 +8,7 @@ const router = Router();
 const authLimiter = rateLimit({
     windowMs: 60 * 1000, // 1 minute
     max: 3, // 3 attempts per minute
-    message: 'Muitas tentativas de login. Tente novamente em 1 minuto.'
+    message: { message: 'Muitas tentativas de login. Tente novamente em 1 minuto.' }
 });
 
 router.post('/login', authLimiter, login);
